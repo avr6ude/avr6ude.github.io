@@ -31,7 +31,8 @@ import { projects } from '~/utils/projects'
         <p>{{ project.description }}</p>
         <template #footer>
           <div class="project-card__links">
-            <a :href="project.url" target="_blank" rel="noopener">visit ↗</a>
+            <a :href="project.url" target="_blank" rel="noopener">{{ project.urlLabel ?? 'visit' }} ↗</a>
+            <a v-for="link in project.extraLinks" :key="link.url" :href="link.url" target="_blank" rel="noopener">{{ link.label }} ↗</a>
             <a v-if="project.source" :href="project.source" target="_blank" rel="noopener">source ↗</a>
           </div>
         </template>
